@@ -44,7 +44,7 @@ git clone https://github.com/lysrain21/LLM-write-skill.git ~/.gemini/config/skil
 npx -y skills add Sleepy-Avacado/FigGenie-paper-diagram-skill --skill figgenie-paper-diagram
 ```
 
-未安装时，本 Skill 会在正文对应位置输出结构化配图说明（论点、组件、主路径与图注草稿），方便后续补图。
+未安装或缺少运行依赖（如 Python 3 / Chromium）时，本 Skill 会在正文对应位置输出结构化配图说明（论点、组件、主路径与图注草稿），方便后续补图。
 
 ## 使用示例
 
@@ -65,7 +65,7 @@ npx -y skills add Sleepy-Avacado/FigGenie-paper-diagram-skill --skill figgenie-p
 润色已有 Markdown 文件后，可以用内置脚本检查 frontmatter、代码块、行内代码、标题层级、链接目标与表格是否保持完整：
 
 ```bash
-python3 tests/check_structure.py tests/fixtures/structure.md /path/to/edited.md
+python3 tests/check_structure.py /path/to/original.md /path/to/edited.md
 ```
 
 ## 来源与许可

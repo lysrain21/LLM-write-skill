@@ -123,9 +123,9 @@ metadata:
    - 带编号或清晰方向的主路径；
    - 必要图例与一句话讲清核心结论的图注。
 2. **委托 `figgenie-paper-diagram` 绘制。**
-   - 当文章需要系统架构图、机制原理图、流程图、状态机、对比图或模型框架图时，不要用粗糙字符画或逻辑残缺的草图应付，直接调用配套 skill **`figgenie-paper-diagram`**（仓库：`https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill`）。
+   - 当文章需要系统架构图、机制原理图、流程图、状态机、方案对比图或模型框架图（不含统计数据图表）时，不要用粗糙字符画或逻辑残缺的草图应付，直接调用配套 skill **`figgenie-paper-diagram`**（仓库：`https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill`）。
    - 调用前先整理 4 项交接信息：核心论点（一句话）、组件清单（标明已有与新增）、带编号的主次路径、图注草稿。
-   - 若当前环境尚未安装 `figgenie-paper-diagram`，在正文对应配图位置输出上述 4 项结构化配图说明，并提醒用户安装该 skill 后生成。
+   - 若当前环境未安装或无法运行 `figgenie-paper-diagram`（例如缺少运行依赖），在正文对应配图位置输出上述 4 项结构化配图说明，并提醒用户安装或补齐依赖后生成。
 
 ## 六、双模式工作流与输出保护
 
