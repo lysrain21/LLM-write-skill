@@ -12,7 +12,7 @@
 - **明线与暗线分离**：正文内部沿 What → Why → How 暗线讲透讲细；大标题和小标题作为明线，单独抽出来是一条连贯、有逻辑的故事，禁止把“是什么 / 为什么 / 怎么做”直接当模板标题。
 - **中文美感与朗读检验**：参考王小波《我的师承》，追求纯正现代白话的韵律与克制，逐句默念清理打结、拗口与粗糙口癖。
 - **高频 AI 病灶清理**：精简为 11 条核心检查点，默认禁用破折号（`——`），重点清理假对比、凑数三段式、宏大开头、意义拔高、层叠“的”、“进行+动词”、被字句堆叠和套话收尾。
-- **配图独立可读与 Skill 协同**：配图单独抽离正文必须能看懂逻辑与用意；架构图、机制图、流程图与框架图委托配套 skill [FigGenie-paper-diagram-skill](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) 绘制。
+- **视觉呈现与交付协同**：配图单独抽离正文必须能看懂逻辑与用意；架构图、机制图、流程图与框架图委托 [FigGenie-paper-diagram-skill](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) 绘制；轻量网页汇报、方案总结及统计数据图表委托 [html-report-stable-base](https://github.com/Lucas-Fong/html-report-stable-base) 直出 HTML 报告。
 
 完整规范见 [SKILL.md](SKILL.md)。
 
@@ -46,12 +46,28 @@ npx -y skills add Sleepy-Avacado/FigGenie-paper-diagram-skill --skill figgenie-p
 
 未安装或缺少运行依赖（如 Python 3 / Chromium）时，本 Skill 会在正文对应位置输出结构化配图说明（论点、组件、主路径与图注草稿），方便后续补图。
 
+### 3. 可选：配套安装轻量 HTML 报告 Skill（html-report-stable-base）
+
+如果希望把文章、调研总结或项目复盘直接输出为可阅览、可在浏览器微调样式的 HTML 报告（默认长屏单页，支持 16:9 演示模式与 ECharts 统计图表），建议一并安装 `html-report-stable-base`：
+
+```bash
+npx -y skills add Lucas-Fong/html-report-stable-base
+```
+
+未安装或无法运行时，本 Skill 会直接交付干净的 Markdown 正文，不阻断流程。
+
 ## 使用示例
 
 从零写作：
 
 ```text
 请按 zh-write-skill 的规范，写一篇解释 KV Cache 的中文技术文章，面向刚入门大模型推理的工程师。
+```
+
+轻量直出 HTML 报告：
+
+```text
+请按 zh-write-skill 的规范把这份项目复盘整理成中文报告，并用 html-report-stable-base 输出成可浏览的单页 HTML。
 ```
 
 润色文本或文件：
@@ -72,6 +88,7 @@ python3 tests/check_structure.py /path/to/original.md /path/to/edited.md
 
 - [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)：事实保真优先级、中文去 AI 味检查点及结构保护脚本的基础来源。
 - [Sleepy-Avacado/FigGenie-paper-diagram-skill](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill)：架构图、机制图与框架图的配套绘制 Skill。
+- [Lucas-Fong/html-report-stable-base](https://github.com/Lucas-Fong/html-report-stable-base)：轻量长屏单页 HTML 报告、16:9 演示与统计数据图表的配套交付 Skill。
 - 王小波《我的师承》（[爱思想原文](https://www.aisixiang.com/data/37089.html)）：现代汉语纯正白话与朗读韵律的审美参考。
 
 遵循仓库中的 [MIT License](LICENSE)。
